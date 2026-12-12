@@ -1,0 +1,6 @@
+{
+  "name": "Dr. Arvind Kulkarni — Academic Portfolio",
+  "description": "Single-page academic portfolio showcasing teaching philosophy, systems research, publications, student resources, and scholarly mentorship.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

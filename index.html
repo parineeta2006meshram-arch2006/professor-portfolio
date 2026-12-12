@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dr. Arvind Kulkarni — Professor of Computer Science &amp; Intelligent Systems</title>
+    <meta
+      name="description"
+      content="Academic portfolio of Dr. Arvind Kulkarni, featuring teaching philosophy, edge machine intelligence research, peer-reviewed publications, and student learning resources."
+    />
+    <meta property="og:title" content="Dr. Arvind Kulkarni — Academic Portfolio" />
+    <meta
+      property="og:description"
+      content="Academic portfolio showcasing research in edge intelligence, distributed systems, teaching philosophy, and student learning resources."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('prof-portfolio-theme');
+          var prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          } else {
+            document.documentElement.classList.remove('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="bg-white text-[#111827] dark:bg-[#0B0E17] dark:text-[#F3F4F6] antialiased selection:bg-[#4338CA]/15 selection:text-[#4338CA] dark:selection:bg-[#818CF8]/25 dark:selection:text-[#A5B4FC]">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
