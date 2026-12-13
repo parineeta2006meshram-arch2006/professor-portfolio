@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
 import {
+  AnimatePresence,
   motion,
   useInView,
   useReducedMotion,
   useScroll,
   useSpring,
 } from 'motion/react';
-import { BookOpen } from 'lucide-react';
+import { ArrowUp, BookOpen } from 'lucide-react';
 
 export const EDITORIAL_EASE: [number, number, number, number] = [0.16, 1, 0.3, 1];
 
@@ -185,5 +186,46 @@ export function EditorialMarquee({ items }: EditorialMarqueeProps) {
         ))}
       </div>
     </div>
+  );
+}
+
+export function BackToTopButton() {
+  const [visible, setVisible] = useState(false);
+  const prefersReduced = useReducedMotion();
+
+  useEffect(() => {
+    const onScroll = () => {
+      setVisible(window.scrollY > 420);
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: prefersReduced ? 'auto' : 'smooth',
+    });
+  };
+
+  return (
+    <AnimatePresence>
+      {visible && (
+        <motion.button
+          type="button"
+          onClick={scrollToTop}
+          aria-label="Back to top"
+          initial={prefersReduced ? false : { opacity: 0, y: 12 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={prefersReduced ? undefined : { opacity: 0, y: 12 }}
+          transition={{ duration: 0.2, ease: EDITORIAL_EASE }}
+          className="fixed bottom-5 right-5 z-30 inline-flex items-center gap-1.5 h-10 px-3.5 rounded-lg border border-[#E5E7EB] dark:border-[#242B3D] bg-white/95 dark:bg-[#131724]/95 backdrop-blur-md text-xs font-semibold text-[#111827] dark:text-[#F3F4F6] shadow-md hover:border-[#4338CA] dark:hover:border-[#818CF8] transition-colors whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4338CA] dark:focus-visible:ring-[#818CF8]"
+        >
+          <ArrowUp className="w-3.5 h-3.5 text-[#4338CA] dark:text-[#818CF8]" aria-hidden="true" />
+          <span>Back to Top</span>
+        </motion.button>
+      )}
+    </AnimatePresence>
   );
 }

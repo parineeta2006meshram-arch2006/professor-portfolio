@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { NAV_SECTIONS, Navbar } from './components/Navbar';
-import { ScrollProgressBar } from './components/MotionPrimitives';
+import { BackToTopButton, ScrollProgressBar } from './components/MotionPrimitives';
 import { HeroSection } from './components/HeroSection';
 import { AboutAndPhilosophy } from './components/AboutAndPhilosophy';
 import { ResearchAndAchievements } from './components/ResearchAndAchievements';
@@ -93,6 +93,7 @@ export default function App() {
           <ResearchAndAchievements />
           <StudentCornerAndContact />
         </main>
+        <BackToTopButton />
       </div>
     </MotionConfig>
   );

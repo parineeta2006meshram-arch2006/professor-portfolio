@@ -18,7 +18,6 @@ import {
   ANNOUNCEMENTS,
   COURSE_RESOURCES,
   CourseResource,
-  DEVELOPER_CREDITS,
   DYPCOEI_INCUBATION_URL,
   PROFESSOR_PROFILE,
   USEFUL_LINKS,
@@ -643,19 +642,16 @@ export function StudentCornerAndContact() {
               &copy; {new Date().getFullYear()} {PROFESSOR_PROFILE.name}. All rights reserved.
             </div>
 
-            <div className="flex flex-wrap items-center gap-x-1.5 gap-y-1">
-              <span>Designed and Developed by</span>
-              <span className="font-semibold text-[#111827] dark:text-[#F3F4F6]">
-                {DEVELOPER_CREDITS[0]}
-              </span>
-              <span aria-hidden="true">,</span>
-              <span className="font-semibold text-[#111827] dark:text-[#F3F4F6]">
-                {DEVELOPER_CREDITS[1]}
-              </span>
-              <span>&amp;</span>
-              <span className="font-semibold text-[#111827] dark:text-[#F3F4F6]">
-                {DEVELOPER_CREDITS[2]}
-              </span>
+            <div>
+              Designed by{' '}
+              <a
+                href={DYPCOEI_INCUBATION_URL}
+                target={isExternalIncubationUrl ? '_blank' : undefined}
+                rel={isExternalIncubationUrl ? 'noopener noreferrer' : undefined}
+                className="font-semibold text-[#4338CA] dark:text-[#818CF8] hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#4338CA] dark:focus-visible:ring-[#818CF8] rounded-sm"
+              >
+                Incubation Center, DYPCOEI
+              </a>
             </div>
           </div>
         </div>

@@ -598,9 +598,3 @@ export const USEFUL_LINKS = [
     url: 'https://nptel.ac.in/',
   },
 ];
-
-export const DEVELOPER_CREDITS = [
-  'Parth Shahare',
-  'Sonakshi Nazarkar',
-  'Parineeta Meshram',
-];
